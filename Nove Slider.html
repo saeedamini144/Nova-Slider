@@ -1,0 +1,1602 @@
+
+<section class="nova-slider" id="nova-slider" tabindex="0">
+
+  <!-- Background -->
+  <div class="nova-background"></div>
+  <div class="nova-overlay"></div>
+
+  <!-- Branding -->
+  <div class="nova-header">
+    <span class="nova-logo">NOVA</span>
+    <span class="nova-header-label">EXPLORE THE WORLD</span>
+  </div>
+
+  <!-- Main Content -->
+  <div class="nova-main">
+
+    <div class="nova-content" aria-live="polite">
+      <div class="nova-location"></div>
+
+      <h2 class="nova-title"></h2>
+
+      <p class="nova-description"></p>
+
+      <a class="nova-discover" href="#" target="_blank" rel="noopener noreferrer">
+        <span class="nova-discover-icon">→</span>
+        <span>DISCOVER LOCATION</span>
+      </a>
+
+      <div class="nova-coordinates"></div>
+    </div>
+
+    <!-- Carousel -->
+    <div class="nova-carousel">
+      <div class="nova-track"></div>
+    </div>
+
+  </div>
+
+  <!-- Bottom Navigation -->
+  <div class="nova-footer">
+
+    <div class="nova-controls">
+      <button type="button" class="nova-prev" aria-label="Previous slide">←</button>
+      <button type="button" class="nova-next" aria-label="Next slide">→</button>
+      <button type="button" class="nova-play" aria-label="Pause autoplay">Ⅱ</button>
+    </div>
+
+    <div class="nova-progress">
+      <div class="nova-progress-fill"></div>
+    </div>
+
+    <div class="nova-counter">
+      <span class="nova-current">01</span>
+      <span class="nova-total">/ 10</span>
+    </div>
+
+  </div>
+
+</section>
+
+<style>
+
+/* ===================================
+   NOVA SLIDER — GLOBAL
+=================================== */
+
+.nova-slider {
+  --nova-accent: #d99a64;
+  --nova-text: #ffffff;
+  --nova-card-gap: 14px;
+  --nova-card-count: 6;
+  --nova-radius: 18px;
+  --nova-speed: 850ms;
+  --nova-ease: cubic-bezier(.22, 1, .36, 1);
+
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 640px;
+  overflow: hidden;
+  background: #14171c;
+  color: var(--nova-text);
+  font-family: Arial, Helvetica, sans-serif;
+  direction: ltr;
+  text-align: left;
+  touch-action: pan-y;
+}
+
+.nova-slider *,
+.nova-slider *::before,
+.nova-slider *::after {
+  box-sizing: border-box;
+}
+
+.nova-slider button,
+.nova-slider a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nova-slider button:focus-visible,
+.nova-slider a:focus-visible {
+  outline: 2px solid var(--nova-accent);
+  outline-offset: 4px;
+}
+
+
+/* ===================================
+   CINEMATIC BACKGROUND
+=================================== */
+
+.nova-background,
+.nova-background img,
+.nova-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.nova-background {
+  overflow: hidden;
+  z-index: 0;
+}
+
+.nova-background img {
+  object-fit: cover;
+  object-position: center;
+  animation: novaBackgroundZoom 16s linear both;
+  user-select: none;
+  pointer-events: none;
+}
+
+@keyframes novaBackgroundZoom {
+  from { transform: scale(1.015); }
+  to   { transform: scale(1.10); }
+}
+
+.nova-overlay {
+  z-index: 2;
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(8, 10, 15, .76) 0%,
+      rgba(8, 10, 15, .47) 28%,
+      rgba(8, 10, 15, .12) 65%,
+      rgba(8, 10, 15, .06) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(5, 7, 10, .65) 0%,
+      transparent 30%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(5, 7, 10, .45),
+      transparent 22%
+    );
+}
+
+
+/* ===================================
+   HEADER
+=================================== */
+
+.nova-header {
+  position: absolute;
+  top: 34px;
+  left: 4.6%;
+  right: 3.4%;
+  z-index: 6;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nova-logo {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 5px;
+}
+
+.nova-header-label {
+  color: rgba(255,255,255,.7);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+
+/* ===================================
+   MAIN LAYOUT
+=================================== */
+
+.nova-main {
+  position: absolute;
+  top: 50%;
+  left: 4.6%;
+  right: 3.4%;
+  transform: translateY(-50%);
+
+  display: grid;
+  grid-template-columns: 27% minmax(0, 1fr);
+  gap: 4%;
+
+  align-items: center;
+  z-index: 4;
+}
+
+
+/* ===================================
+   SLIDE CONTENT
+=================================== */
+
+.nova-content {
+  position: relative;
+  max-width: 430px;
+}
+
+.nova-location {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  padding-left: 12px;
+  border-left: 1px solid var(--nova-accent);
+  margin-bottom: 18px;
+
+  color: rgba(255,255,255,.83);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  line-height: 1.7;
+  text-transform: uppercase;
+}
+
+.nova-title {
+  color: #fff !important;
+  font-family: inherit;
+  font-size: clamp(42px, 3.6vw, 72px);
+  font-weight: 900;
+  line-height: .98;
+  letter-spacing: -1.6px;
+  text-transform: uppercase;
+  margin: 0 0 25px !important;
+  white-space: pre-line;
+}
+
+.nova-description {
+  max-width: 380px;
+  margin: 0 0 32px !important;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.75;
+  color: rgba(255,255,255,.8);
+}
+
+
+/* ===================================
+   DISCOVER BUTTON
+=================================== */
+
+.nova-discover {
+  display: inline-flex;
+  align-items: center;
+  gap: 17px;
+
+  color: #fff !important;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-decoration: none !important;
+}
+
+.nova-discover-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  background: var(--nova-accent);
+  color: #171717;
+  font-size: 19px;
+
+  transition:
+    transform .4s var(--nova-ease),
+    background .4s;
+}
+
+.nova-discover:hover .nova-discover-icon {
+  transform: translateX(6px);
+  background: #fff;
+}
+
+.nova-coordinates {
+  margin-top: 30px;
+  color: rgba(255,255,255,.5);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+
+/* ===================================
+   CONTENT REVEAL ANIMATION
+=================================== */
+
+.nova-content.nova-animate > * {
+  animation: novaContentReveal .85s var(--nova-ease) both;
+}
+
+.nova-content.nova-animate > :nth-child(1) {
+  animation-delay: .08s;
+}
+
+.nova-content.nova-animate > :nth-child(2) {
+  animation-delay: .14s;
+}
+
+.nova-content.nova-animate > :nth-child(3) {
+  animation-delay: .20s;
+}
+
+.nova-content.nova-animate > :nth-child(4) {
+  animation-delay: .26s;
+}
+
+.nova-content.nova-animate > :nth-child(5) {
+  animation-delay: .32s;
+}
+
+@keyframes novaContentReveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+
+/* ===================================
+   CAROUSEL
+=================================== */
+
+.nova-carousel {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  padding: 12px 0;
+}
+
+.nova-track {
+  display: flex;
+  align-items: center;
+  gap: var(--nova-card-gap);
+  width: 100%;
+}
+
+.nova-slider .nova-card {
+  position: relative;
+  display: block;
+
+  flex: 0 0 calc(
+    (100% - (var(--nova-card-count) - 1) * var(--nova-card-gap))
+    / var(--nova-card-count)
+  );
+
+  height: clamp(245px, 35.5vh, 360px);
+  padding: 0 !important;
+  overflow: hidden;
+
+  background-color: #29333c;
+  border: none !important;
+  border-radius: var(--nova-radius) !important;
+  box-shadow: none;
+
+  text-align: left;
+  cursor: pointer;
+
+  transition:
+    transform .5s var(--nova-ease),
+    box-shadow .5s var(--nova-ease);
+}
+
+.nova-card-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  transition: transform .9s var(--nova-ease);
+}
+
+.nova-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      0deg,
+      rgba(0,0,0,.92),
+      rgba(0,0,0,.12) 50%,
+      transparent 70%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(0,0,0,.45),
+      transparent 30%
+    );
+
+  pointer-events: none;
+}
+
+.nova-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 35px rgba(0,0,0,.25);
+}
+
+.nova-card:hover .nova-card-image {
+  transform: scale(1.09);
+}
+
+.nova-card-region {
+  position: absolute;
+  z-index: 2;
+  top: 16px;
+  left: 14px;
+  right: 12px;
+
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
+  color: rgba(255,255,255,.85);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.nova-card-region::before {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: 4px;
+  height: 4px;
+
+  margin-right: 7px;
+  border-radius: 50%;
+  background: var(--nova-accent);
+}
+
+.nova-card-name {
+  position: absolute;
+  z-index: 2;
+  bottom: 17px;
+  left: 15px;
+  right: 12px;
+
+  color: #fff;
+  font-size: clamp(12px, 1.05vw, 18px);
+  font-weight: 800;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+
+/* ===================================
+   CARD TO BACKGROUND TRANSITION
+=================================== */
+
+.nova-transition-image {
+  position: absolute;
+  z-index: 1;
+
+  background-size: cover;
+  background-position: center;
+
+  pointer-events: none;
+  overflow: hidden;
+  will-change: top, left, width, height, opacity;
+}
+
+
+/* ===================================
+   BOTTOM NAVIGATION
+=================================== */
+
+.nova-footer {
+  position: absolute;
+  left: 4.6%;
+  right: 3.4%;
+  bottom: 5%;
+
+  z-index: 5;
+
+  display: flex;
+  align-items: center;
+  gap: 35px;
+}
+
+.nova-controls {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  flex-shrink: 0;
+}
+
+.nova-slider .nova-controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 45px;
+  height: 45px;
+  padding: 0;
+
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.4);
+  border-radius: 50%;
+
+  font-family: inherit;
+  font-size: 17px;
+  cursor: pointer;
+
+  transition:
+    background .3s,
+    color .3s,
+    border-color .3s,
+    transform .3s;
+}
+
+.nova-slider .nova-controls button:hover {
+  background: var(--nova-accent);
+  border-color: var(--nova-accent);
+  color: #161616;
+  transform: scale(1.06);
+}
+
+.nova-slider .nova-play {
+  width: 32px !important;
+  height: 32px !important;
+  font-size: 12px !important;
+  opacity: .7;
+}
+
+.nova-progress {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  background: rgba(255,255,255,.25);
+  overflow: hidden;
+}
+
+.nova-progress-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 10%;
+  height: 100%;
+
+  background: var(--nova-accent);
+  transition: width .85s var(--nova-ease);
+}
+
+.nova-counter {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.nova-current {
+  font-size: clamp(52px, 5vw, 88px);
+  font-weight: 400;
+  letter-spacing: -3px;
+  line-height: 1;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.nova-total {
+  color: rgba(255,255,255,.55);
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+
+/* ===================================
+   LAPTOP
+=================================== */
+
+@media (max-width: 1440px) {
+
+  .nova-slider {
+    --nova-card-count: 5;
+  }
+
+  .nova-main {
+    grid-template-columns: 29% minmax(0, 1fr);
+    gap: 4%;
+  }
+
+}
+
+
+/* ===================================
+   TABLET
+=================================== */
+
+@media (max-width: 1100px) {
+
+  .nova-slider {
+    --nova-card-count: 4;
+    --nova-card-gap: 12px;
+  }
+
+  .nova-main {
+    grid-template-columns: 32% minmax(0, 1fr);
+    gap: 4%;
+  }
+
+  .nova-title {
+    font-size: 42px;
+  }
+
+  .nova-description {
+    font-size: 13px;
+  }
+
+  .nova-slider .nova-card {
+    height: 280px;
+  }
+
+}
+
+@media (max-width: 900px) {
+
+  .nova-slider {
+    --nova-card-count: 3;
+  }
+
+}
+
+
+/* ===================================
+   MOBILE
+=================================== */
+
+@media (max-width: 767px) {
+
+  .nova-slider {
+    --nova-card-count: 3;
+    --nova-card-gap: 10px;
+    --nova-radius: 13px;
+
+    height: auto;
+    min-height: 100svh;
+    padding: 100px 20px 25px;
+  }
+
+  .nova-header {
+    top: 28px;
+    left: 20px;
+    right: 20px;
+  }
+
+  .nova-header-label {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+
+  .nova-main {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+
+    transform: none;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+  }
+
+  .nova-content {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .nova-location {
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-bottom: 13px;
+  }
+
+  .nova-title {
+    font-size: clamp(38px, 10vw, 58px);
+    margin-bottom: 18px !important;
+  }
+
+  .nova-description {
+    font-size: 13px;
+    margin-bottom: 22px !important;
+    max-width: 420px;
+  }
+
+  .nova-discover {
+    font-size: 9px;
+    letter-spacing: 2px;
+    gap: 12px;
+  }
+
+  .nova-discover-icon {
+    width: 39px;
+    height: 39px;
+  }
+
+  .nova-coordinates {
+    margin-top: 18px;
+    font-size: 9px;
+  }
+
+  .nova-slider .nova-card {
+    height: 200px;
+  }
+
+  .nova-card-region {
+    top: 12px;
+    left: 9px;
+    font-size: 7px;
+    letter-spacing: .8px;
+  }
+
+  .nova-card-name {
+    left: 10px;
+    right: 10px;
+    bottom: 14px;
+    font-size: 11px;
+  }
+
+  .nova-footer {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+
+    gap: 14px;
+    margin-top: 24px;
+  }
+
+  .nova-controls {
+    gap: 7px;
+  }
+
+  .nova-slider .nova-controls button {
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
+  }
+
+  .nova-slider .nova-play {
+    width: 27px !important;
+    height: 27px !important;
+  }
+
+  .nova-current {
+    font-size: 42px;
+  }
+
+  .nova-total {
+    font-size: 10px;
+  }
+
+  .nova-overlay {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(0,0,0,.6),
+        rgba(0,0,0,.17)
+      ),
+      linear-gradient(
+        0deg,
+        rgba(0,0,0,.82),
+        transparent 70%
+      );
+  }
+
+}
+
+@media (max-width: 380px) {
+
+  .nova-slider {
+    --nova-card-count: 2;
+  }
+
+}
+
+
+/* ===================================
+   REDUCED MOTION
+=================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .nova-slider *,
+  .nova-slider *::before,
+  .nova-slider *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    animation-delay: 0ms !important;
+  }
+
+}
+
+</style>
+
+<script>
+(function () {
+
+  "use strict";
+
+  const root = document.getElementById("nova-slider");
+
+  if (!root || root.dataset.initialized) return;
+
+  root.dataset.initialized = "true";
+
+
+  /* ===================================
+     SLIDER SETTINGS
+  =================================== */
+
+  const config = {
+
+    initialSlide: 1,
+
+    autoplay: true,
+
+    autoplayDelay: 7000,
+
+    animationDuration: 850
+
+  };
+
+
+  /* ===================================
+     SLIDES DATA
+  =================================== */
+
+  const slides = [
+
+    {
+      name: "Matterhorn",
+      title: "THE\nMATTERHORN",
+      region: "Pennine Alps · Switzerland",
+      description: "An unmistakable pyramid of stone rising above the alpine valleys, where the first morning light touches the Swiss skyline.",
+      coordinates: "45.9763° N, 7.6586° E",
+      image: "photo-1617395547071-98efcee72011"
+    },
+
+    {
+      name: "Ama Dablam",
+      title: "AMA\nDABLAM",
+      region: "Khumbu Himalaya · Nepal",
+      description: "A dramatic summit of ice and granite overlooking the trails of the Himalayas. Its hanging glaciers catch the golden light above the Khumbu valley.",
+      coordinates: "27.8617° N, 86.8611° E",
+      image: "photo-1637846959991-18e54d6e2035"
+    },
+
+    {
+      name: "Mount Fuji",
+      title: "MOUNT\nFUJI",
+      region: "Chūbu · Japan",
+      description: "A perfectly balanced volcanic silhouette rising above Japan, surrounded by forests, quiet lakes and timeless landscapes.",
+      coordinates: "",
+      image: "photo-1610375228550-d5cabc1d4090"
+    },
+
+    {
+      name: "Torres del Paine",
+      title: "TORRES\nDEL PAINE",
+      region: "Patagonia · Chile",
+      description: "Wild granite towers standing against the endless skies of Patagonia, shaped by powerful winds and ancient glaciers.",
+      coordinates: "",
+      image: "photo-1586600822178-26dec0f653a9"
+    },
+
+    {
+      name: "Seceda",
+      title: "SECEDA",
+      region: "Dolomites · Italy",
+      description: "Sharp mountain ridges meet rolling alpine meadows, creating one of the most extraordinary landscapes in the Italian Dolomites.",
+      coordinates: "",
+      image: "photo-1615729947596-a598e5de0ab3"
+    },
+
+    {
+      name: "Kirkjufell",
+      title: "KIRKJUFELL",
+      region: "Snæfellsnes · Iceland",
+      description: "A remarkable mountain surrounded by waterfalls and dramatic Icelandic skies, where nature feels almost otherworldly.",
+      coordinates: "",
+      image: "photo-1595742744735-415fc20ef88f"
+    },
+
+    {
+      name: "Aoraki",
+      title: "AORAKI",
+      region: "Southern Alps · New Zealand",
+      description: "Snow-covered peaks rise above turquoise glacial lakes in the heart of New Zealand's spectacular Southern Alps.",
+      coordinates: "",
+      image: "photo-1531804226530-70f8004aa44e"
+    },
+
+    {
+      name: "Tre Cime",
+      title: "TRE\nCIME",
+      region: "Dolomites · Italy",
+      description: "Three monumental limestone towers dominate the horizon, revealing the raw beauty of the Italian Alps.",
+      coordinates: "",
+      image: "photo-1579609872305-cd979b49650f"
+    },
+
+    {
+      name: "Lofoten",
+      title: "LOFOTEN",
+      region: "Lofoten Archipelago · Norway",
+      description: "Rugged mountain peaks emerge from the Arctic waters, surrounded by dramatic coastlines and northern light.",
+      coordinates: "",
+      image: "photo-1518124880777-cf8c82231ffb"
+    },
+
+    {
+      name: "Huayna Picchu",
+      title: "HUAYNA\nPICCHU",
+      region: "Sacred Valley · Peru",
+      description: "An extraordinary summit overlooking ancient stone ruins and the green valleys of the Andes.",
+      coordinates: "",
+      image: "photo-1565452122372-c38b171b9629"
+    }
+
+  ];
+
+
+  /* ===================================
+     ELEMENTS
+  =================================== */
+
+  const $ = selector => root.querySelector(selector);
+
+  const background = $(".nova-background");
+  const content = $(".nova-content");
+  const track = $(".nova-track");
+
+  const locationText = $(".nova-location");
+  const title = $(".nova-title");
+  const description = $(".nova-description");
+  const coordinates = $(".nova-coordinates");
+
+  const discover = $(".nova-discover");
+
+  const currentNumber = $(".nova-current");
+  const totalNumber = $(".nova-total");
+  const progress = $(".nova-progress-fill");
+
+  const prevButton = $(".nova-prev");
+  const nextButton = $(".nova-next");
+  const playButton = $(".nova-play");
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  const canAnimate = !reducedMotion &&
+    typeof Element.prototype.animate === "function";
+
+  let current = config.initialSlide % slides.length;
+  let isAnimating = false;
+  let autoplayTimer = null;
+
+  let autoplayEnabled = config.autoplay && !reducedMotion;
+
+  let pointerStart = null;
+  let suppressClickUntil = 0;
+
+
+  /* ===================================
+     IMAGE URL
+  =================================== */
+
+  function imageURL(slide, width = 1920) {
+
+    return "https://images.unsplash.com/" +
+      slide.image +
+      "?auto=format&fit=crop&q=85&w=" +
+      width;
+
+  }
+
+
+  /* ===================================
+     UPDATE BACKGROUND
+  =================================== */
+
+  function updateBackground(index, instant = false) {
+
+    const slide = slides[index];
+
+    const oldImage = background.lastElementChild;
+
+    const image = document.createElement("img");
+
+    image.src = imageURL(slide, 2400);
+    image.alt = "";
+    image.draggable = false;
+
+    background.appendChild(image);
+
+    if (instant || !canAnimate) {
+
+      if (oldImage) oldImage.remove();
+
+      return;
+
+    }
+
+    const transition = image.animate(
+      [
+        { opacity: 0 },
+        { opacity: 1 }
+      ],
+      {
+        duration: config.animationDuration,
+        easing: "ease-in-out",
+        fill: "both"
+      }
+    );
+
+    transition.onfinish = () => {
+
+      if (oldImage) oldImage.remove();
+
+    };
+
+  }
+
+
+  /* ===================================
+     UPDATE TEXT CONTENT
+  =================================== */
+
+  function updateContent(index) {
+
+    const slide = slides[index];
+
+    content.classList.remove("nova-animate");
+
+    locationText.textContent = slide.region;
+    title.textContent = slide.title;
+    description.textContent = slide.description;
+
+    coordinates.textContent = slide.coordinates
+      ? "⌖  " + slide.coordinates
+      : "⌖  " + slide.region;
+
+    discover.href =
+      "https://www.google.com/maps/search/?api=1&query=" +
+      encodeURIComponent(slide.name + " " + slide.region);
+
+    void content.offsetWidth;
+
+    content.classList.add("nova-animate");
+
+  }
+
+
+  /* ===================================
+     COUNTER & PROGRESS
+  =================================== */
+
+  function updateCounter() {
+
+    currentNumber.textContent = String(
+      current + 1
+    ).padStart(2, "0");
+
+    totalNumber.textContent =
+      "/ " + String(slides.length).padStart(2, "0");
+
+    progress.style.width =
+      ((current + 1) / slides.length) * 100 + "%";
+
+    progress.parentElement.setAttribute(
+      "role", "progressbar"
+    );
+
+    progress.parentElement.setAttribute(
+      "aria-label", "Slide progress"
+    );
+
+    progress.parentElement.setAttribute(
+      "aria-valuemin", "1"
+    );
+
+    progress.parentElement.setAttribute(
+      "aria-valuemax", slides.length
+    );
+
+    progress.parentElement.setAttribute(
+      "aria-valuenow", current + 1
+    );
+
+  }
+
+
+  /* ===================================
+     CREATE CAROUSEL CARD
+  =================================== */
+
+  function createCard(index) {
+
+    const slide = slides[index];
+
+    const card = document.createElement("button");
+
+    card.type = "button";
+    card.className = "nova-card";
+    card.dataset.index = index;
+
+    card.setAttribute(
+      "aria-label",
+      "Show " + slide.name
+    );
+
+    const image = document.createElement("img");
+
+    image.className = "nova-card-image";
+    image.src = imageURL(slide, 640);
+    image.alt = "";
+    image.draggable = false;
+
+    const region = document.createElement("span");
+
+    region.className = "nova-card-region";
+    region.textContent = slide.region;
+
+    const name = document.createElement("span");
+
+    name.className = "nova-card-name";
+    name.textContent = slide.name;
+
+    card.append(image, region, name);
+
+    card.addEventListener("click", () => {
+
+      if (Date.now() < suppressClickUntil) return;
+
+      goTo(index, card);
+
+    });
+
+    return card;
+
+  }
+
+
+  /* ===================================
+     CAROUSEL FLIP ANIMATION
+  =================================== */
+
+  function renderCards(animate = false, direction = 1) {
+
+    const oldPositions = new Map();
+
+    const hadFocus = track.contains(
+      document.activeElement
+    );
+
+    track.querySelectorAll(".nova-card").forEach(card => {
+
+      oldPositions.set(
+        Number(card.dataset.index),
+        card.getBoundingClientRect()
+      );
+
+    });
+
+    const fragment = document.createDocumentFragment();
+
+    for (let i = 1; i < slides.length; i++) {
+
+      const index = (current + i) % slides.length;
+
+      fragment.appendChild(createCard(index));
+
+    }
+
+    track.replaceChildren(fragment);
+
+    if (hadFocus) {
+
+      root.focus({ preventScroll: true });
+
+    }
+
+    if (!animate || !canAnimate) return;
+
+    const trackRect = track.getBoundingClientRect();
+
+    track.querySelectorAll(".nova-card").forEach(card => {
+
+      const index = Number(card.dataset.index);
+
+      const oldRect = oldPositions.get(index);
+      const newRect = card.getBoundingClientRect();
+
+      const visible =
+        newRect.left < trackRect.right &&
+        newRect.right > trackRect.left;
+
+      if (!visible) return;
+
+      const wasVisible =
+        oldRect &&
+        oldRect.left < trackRect.right &&
+        oldRect.right > trackRect.left;
+
+      const distance = wasVisible
+        ? oldRect.left - newRect.left
+        : (newRect.width + 14) * direction;
+
+      card.animate(
+        [
+          {
+            transform: `translateX(${distance}px)`,
+            opacity: wasVisible ? 1 : 0
+          },
+          {
+            transform: "translateX(0)",
+            opacity: 1
+          }
+        ],
+        {
+          duration: config.animationDuration,
+          easing: "cubic-bezier(.22,1,.36,1)"
+        }
+      );
+
+    });
+
+  }
+
+
+  /* ===================================
+     EXPAND CARD INTO BACKGROUND
+  =================================== */
+
+  function expandCard(card, index) {
+
+    if (!card || !canAnimate) return;
+
+    const cardRect = card.getBoundingClientRect();
+    const rootRect = root.getBoundingClientRect();
+
+    const ghost = document.createElement("div");
+
+    ghost.className = "nova-transition-image";
+
+    ghost.style.backgroundImage =
+      `url("${imageURL(slides[index], 1600)}")`;
+
+    root.appendChild(ghost);
+
+    const animation = ghost.animate(
+      [
+        {
+          top: (cardRect.top - rootRect.top) + "px",
+          left: (cardRect.left - rootRect.left) + "px",
+          width: cardRect.width + "px",
+          height: cardRect.height + "px",
+          borderRadius: "18px",
+          opacity: 1
+        },
+        {
+          top: "0px",
+          left: "0px",
+          width: rootRect.width + "px",
+          height: rootRect.height + "px",
+          borderRadius: "0px",
+          opacity: 1,
+          offset: .78
+        },
+        {
+          top: "0px",
+          left: "0px",
+          width: rootRect.width + "px",
+          height: rootRect.height + "px",
+          borderRadius: "0px",
+          opacity: 0
+        }
+      ],
+      {
+        duration: config.animationDuration,
+        easing: "cubic-bezier(.65,0,.2,1)",
+        fill: "both"
+      }
+    );
+
+    animation.onfinish = () => ghost.remove();
+
+  }
+
+
+  /* ===================================
+     CHANGE SLIDE
+  =================================== */
+
+  function goTo(index, selectedCard = null, direction = 1) {
+
+    index = (index + slides.length) % slides.length;
+
+    if (isAnimating || index === current) return;
+
+    isAnimating = true;
+
+    stopAutoplay();
+
+    if (selectedCard) {
+
+      expandCard(selectedCard, index);
+
+    }
+
+    current = index;
+
+    updateBackground(current);
+    updateContent(current);
+    updateCounter();
+    renderCards(true, direction);
+
+    preloadNext();
+
+    window.setTimeout(() => {
+
+      isAnimating = false;
+
+      startAutoplay();
+
+    }, canAnimate ? config.animationDuration + 80 : 30);
+
+  }
+
+
+  /* ===================================
+     NEXT & PREVIOUS
+  =================================== */
+
+  function next() {
+
+    const index = (current + 1) % slides.length;
+
+    const card = track.querySelector(
+      `[data-index="${index}"]`
+    );
+
+    goTo(index, card, 1);
+
+  }
+
+  function previous() {
+
+    const index =
+      (current - 1 + slides.length) % slides.length;
+
+    goTo(index, null, -1);
+
+  }
+
+  nextButton.addEventListener("click", next);
+
+  prevButton.addEventListener("click", previous);
+
+
+  /* ===================================
+     AUTOPLAY
+  =================================== */
+
+  function startAutoplay() {
+
+    stopAutoplay();
+
+    if (!autoplayEnabled || document.hidden) return;
+
+    autoplayTimer = window.setTimeout(
+      next,
+      config.autoplayDelay
+    );
+
+  }
+
+  function stopAutoplay() {
+
+    if (autoplayTimer !== null) {
+
+      window.clearTimeout(autoplayTimer);
+
+      autoplayTimer = null;
+
+    }
+
+  }
+
+  function updatePlayButton() {
+
+    playButton.textContent =
+      autoplayEnabled ? "Ⅱ" : "▶";
+
+    playButton.setAttribute(
+      "aria-label",
+      autoplayEnabled
+        ? "Pause autoplay"
+        : "Play slideshow"
+    );
+
+  }
+
+  playButton.addEventListener("click", () => {
+
+    autoplayEnabled = !autoplayEnabled;
+
+    updatePlayButton();
+
+    if (autoplayEnabled) {
+
+      startAutoplay();
+
+    } else {
+
+      stopAutoplay();
+
+    }
+
+  });
+
+  track.addEventListener("mouseenter", stopAutoplay);
+
+  track.addEventListener("mouseleave", startAutoplay);
+
+  root.addEventListener("focusin", stopAutoplay);
+
+  root.addEventListener("focusout", startAutoplay);
+
+  document.addEventListener("visibilitychange", () => {
+
+    if (document.hidden) {
+
+      stopAutoplay();
+
+    } else {
+
+      startAutoplay();
+
+    }
+
+  });
+
+
+  /* ===================================
+     KEYBOARD NAVIGATION
+  =================================== */
+
+  root.addEventListener("keydown", event => {
+
+    if (event.key === "ArrowRight") {
+
+      event.preventDefault();
+
+      next();
+
+    }
+
+    if (event.key === "ArrowLeft") {
+
+      event.preventDefault();
+
+      previous();
+
+    }
+
+  });
+
+
+  /* ===================================
+     MOBILE SWIPE
+  =================================== */
+
+  root.addEventListener("pointerdown", event => {
+
+    if (event.pointerType === "mouse") return;
+
+    pointerStart = {
+
+      x: event.clientX,
+
+      y: event.clientY
+
+    };
+
+  });
+
+  root.addEventListener("pointerup", event => {
+
+    if (!pointerStart) return;
+
+    const dx = event.clientX - pointerStart.x;
+    const dy = event.clientY - pointerStart.y;
+
+    pointerStart = null;
+
+    if (
+      Math.abs(dx) > 50 &&
+      Math.abs(dx) > Math.abs(dy) * 1.3
+    ) {
+
+      suppressClickUntil = Date.now() + 400;
+
+      if (dx < 0) {
+
+        next();
+
+      } else {
+
+        previous();
+
+      }
+
+    }
+
+  });
+
+  root.addEventListener("pointercancel", () => {
+
+    pointerStart = null;
+
+  });
+
+
+  /* ===================================
+     PRELOAD NEXT IMAGE
+  =================================== */
+
+  function preloadNext() {
+
+    const nextIndex = (current + 1) % slides.length;
+
+    const image = new Image();
+
+    image.src = imageURL(slides[nextIndex], 2400);
+
+  }
+
+
+  /* ===================================
+     INITIALIZE
+  =================================== */
+
+  updateBackground(current, true);
+
+  updateContent(current);
+
+  updateCounter();
+
+  renderCards();
+
+  updatePlayButton();
+
+  preloadNext();
+
+  startAutoplay();
+
+})();
+</script>

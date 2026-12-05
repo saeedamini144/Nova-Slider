@@ -1,0 +1,861 @@
+/* ===================================
+   NOVA SLIDER — GLOBAL
+=================================== */
+
+.nova-slider {
+  box-sizing: border-box;
+  --nova-accent: #d99a64;
+  --nova-text: #ffffff;
+  --nova-card-gap: 14px;
+  --nova-card-count: 6;
+  --nova-radius: 18px;
+  --nova-speed: 850ms;
+  --nova-ease: cubic-bezier(.22, 1, .36, 1);
+
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 640px;
+  overflow: hidden;
+  background: #14171c;
+  color: var(--nova-text);
+  font-family: Arial, Helvetica, sans-serif;
+  
+  text-align: start;
+  touch-action: pan-y;
+}
+
+
+.nova-slider *,
+.nova-slider *::before,
+.nova-slider *::after {
+  box-sizing: border-box;
+}
+
+.nova-slider button,
+.nova-slider a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nova-slider button:focus-visible,
+.nova-slider a:focus-visible {
+  outline: 2px solid var(--nova-accent);
+  outline-offset: 4px;
+}
+
+
+/* ===================================
+   CINEMATIC BACKGROUND
+=================================== */
+
+.nova-slider__background,
+.nova-slider__background img,
+.nova-slider__overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.nova-slider__background {
+  overflow: hidden;
+  z-index: 0;
+}
+
+.nova-slider__background img {
+  object-fit: cover;
+  object-position: center;
+  animation: novaBackgroundZoom 16s linear both;
+  user-select: none;
+  pointer-events: none;
+}
+
+@keyframes novaBackgroundZoom {
+  from { transform: scale(1.015); }
+  to   { transform: scale(1.10); }
+}
+
+.nova-slider__overlay {
+  z-index: 2;
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(8, 10, 15, .76) 0%,
+      rgba(8, 10, 15, .47) 28%,
+      rgba(8, 10, 15, .12) 65%,
+      rgba(8, 10, 15, .06) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(5, 7, 10, .65) 0%,
+      transparent 30%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(5, 7, 10, .45),
+      transparent 22%
+    );
+}
+
+
+/* ===================================
+   HEADER
+=================================== */
+
+.nova-slider__header {
+  position: absolute;
+  top: 34px;
+  inset-inline-start: 4.6%;
+  inset-inline-end: 3.4%;
+  z-index: 6;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nova-slider__logo {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 5px;
+}
+
+.nova-slider__header-label {
+  color: rgba(255,255,255,.7);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+
+/* ===================================
+   MAIN LAYOUT
+=================================== */
+
+.nova-slider__main {
+  position: absolute;
+  top: 50%;
+  inset-inline-start: 4.6%;
+  inset-inline-end: 3.4%;
+  transform: translateY(-50%);
+
+  display: flex;
+  --nova-default-text-column: 27%;
+  gap: 4%;
+
+  align-items: center;
+  z-index: 4;
+}
+
+
+/* ===================================
+   SLIDE CONTENT
+=================================== */
+
+.nova-slider__content {
+  flex: 0 0 var(--nova-text-column, var(--nova-default-text-column, 27%));
+  min-width: 0;
+}
+
+.nova-slider__panel {
+  position: relative;
+  max-width: 430px;
+}
+
+.nova-slider__location {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  padding-inline-start: 12px;
+  border-inline-start: 1px solid var(--nova-accent);
+  margin-bottom: 18px;
+
+  color: rgba(255,255,255,.83);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  line-height: 1.7;
+  text-transform: uppercase;
+}
+
+.nova-slider__title {
+  color: #fff;
+  font-family: inherit;
+  font-size: clamp(42px, 3.6vw, 72px);
+  font-weight: 900;
+  line-height: .98;
+  letter-spacing: -1.6px;
+  text-transform: uppercase;
+  margin: 0 0 25px;
+  white-space: pre-line;
+}
+
+.nova-slider__description {
+  max-width: 380px;
+  margin: 0 0 32px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.75;
+  color: rgba(255,255,255,.8);
+}
+
+
+/* ===================================
+   DISCOVER BUTTON
+=================================== */
+
+.nova-slider__discover {
+  display: inline-flex;
+  align-items: center;
+  gap: 17px;
+
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-decoration: none;
+}
+
+.nova-slider__discover-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  background: var(--nova-accent);
+  color: #171717;
+  font-size: 19px;
+
+  transition:
+    transform .4s var(--nova-ease),
+    background .4s;
+}
+
+.nova-slider__discover:hover .nova-slider__discover-icon {
+  transform: translateX(6px);
+  background: #fff;
+}
+
+.nova-slider__coordinates {
+  margin-top: 30px;
+  color: rgba(255,255,255,.5);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+
+/* ===================================
+   CONTENT REVEAL ANIMATION
+=================================== */
+
+.nova-slider__panel.nova-slider--animate > * {
+  animation: novaContentReveal var(--nova-speed) var(--nova-ease) both;
+}
+
+.nova-slider__panel.nova-slider--animate > :nth-child(1) {
+  animation-delay: .08s;
+}
+
+.nova-slider__panel.nova-slider--animate > :nth-child(2) {
+  animation-delay: .14s;
+}
+
+.nova-slider__panel.nova-slider--animate > :nth-child(3) {
+  animation-delay: .20s;
+}
+
+.nova-slider__panel.nova-slider--animate > :nth-child(4) {
+  animation-delay: .26s;
+}
+
+.nova-slider__panel.nova-slider--animate > :nth-child(5) {
+  animation-delay: .32s;
+}
+
+@keyframes novaContentReveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+
+/* ===================================
+   CAROUSEL
+=================================== */
+
+.nova-slider__carousel {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  padding: 12px 0;
+}
+
+.nova-slider__track {
+  display: flex;
+  align-items: center;
+  gap: var(--nova-card-gap);
+  width: 100%;
+}
+
+.nova-slider .nova-slider__card {
+  position: relative;
+  display: block;
+
+  flex: 0 0 calc(
+    (100% - (var(--nova-card-count) - 1) * var(--nova-card-gap))
+    / var(--nova-card-count)
+  );
+
+  height: clamp(245px, 35.5vh, 360px);
+  padding: 0;
+  overflow: hidden;
+
+  background-color: #29333c;
+  border: none;
+  border-radius: var(--nova-radius);
+  box-shadow: none;
+
+  text-align: start;
+  cursor: pointer;
+
+  transition:
+    transform .5s var(--nova-ease),
+    box-shadow .5s var(--nova-ease);
+}
+
+.nova-slider__card-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  transition: transform .9s var(--nova-ease);
+}
+
+.nova-slider__card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      0deg,
+      rgba(0,0,0,.92),
+      rgba(0,0,0,.12) 50%,
+      transparent 70%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(0,0,0,.45),
+      transparent 30%
+    );
+
+  pointer-events: none;
+}
+
+.nova-slider__card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 35px rgba(0,0,0,.25);
+}
+
+.nova-slider__card:hover .nova-slider__card-image {
+  transform: scale(1.09);
+}
+
+.nova-slider__card-region {
+  position: absolute;
+  z-index: 2;
+  top: 16px;
+  inset-inline-start: 14px;
+  inset-inline-end: 12px;
+
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
+  color: rgba(255,255,255,.85);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.nova-slider__card-region::before {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: 4px;
+  height: 4px;
+
+  margin-inline-end: 7px;
+  border-radius: 50%;
+  background: var(--nova-accent);
+}
+
+.nova-slider__card-name {
+  position: absolute;
+  z-index: 2;
+  bottom: 17px;
+  inset-inline-start: 15px;
+  inset-inline-end: 12px;
+
+  color: #fff;
+  font-size: clamp(12px, 1.05vw, 18px);
+  font-weight: 800;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+
+/* ===================================
+   CARD TO BACKGROUND TRANSITION
+=================================== */
+
+.nova-slider__transition-image {
+  position: absolute;
+  z-index: 1;
+
+  background-size: cover;
+  background-position: center;
+
+  pointer-events: none;
+  overflow: hidden;
+  will-change: top, left, width, height, opacity;
+}
+
+
+/* Bottom navigation. */
+.nova-slider__footer {
+  position: absolute;
+  inset-inline-start: 4.6%;
+  inset-inline-end: 3.4%;
+  bottom: 5%;
+
+  z-index: 5;
+
+  display: flex;
+  align-items: center;
+  gap: 35px;
+}
+
+.nova-slider__controls {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  flex-shrink: 0;
+}
+
+.nova-slider .nova-slider__controls :where(button) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 45px;
+  height: 45px;
+  padding: 0;
+
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.4);
+  border-radius: 50%;
+
+  font-family: inherit;
+  font-size: 17px;
+  cursor: pointer;
+
+  transition:
+    background .3s,
+    color .3s,
+    border-color .3s,
+    transform .3s;
+}
+
+.nova-slider .nova-slider__controls :where(button):hover {
+  background: var(--nova-accent);
+  border-color: var(--nova-accent);
+  color: #161616;
+  transform: scale(1.06);
+}
+
+.nova-slider .nova-slider__play {
+  width: 32px;
+  height: 32px;
+  font-size: 12px;
+  opacity: .7;
+}
+
+.nova-slider__counter {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.nova-slider__current {
+  font-size: clamp(52px, 5vw, 88px);
+  font-weight: 400;
+  letter-spacing: -3px;
+  line-height: 1;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.nova-slider__total {
+  color: rgba(255,255,255,.55);
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+
+/* ===================================
+   LAPTOP
+=================================== */
+
+@media (max-width: 1440px) {
+
+  .nova-slider {
+    --nova-card-count: 5;
+  }
+
+  .nova-slider__main {
+    --nova-default-text-column: 29%;
+    gap: 4%;
+  }
+
+}
+
+
+/* ===================================
+   TABLET
+=================================== */
+
+@media (max-width: 1100px) {
+
+  .nova-slider {
+    --nova-card-count: 4;
+    --nova-card-gap: 12px;
+  }
+
+  .nova-slider__main {
+    --nova-default-text-column: 32%;
+    gap: 4%;
+  }
+
+  .nova-slider__title {
+    font-size: 42px;
+  }
+
+  .nova-slider__description {
+    font-size: 13px;
+  }
+
+  .nova-slider .nova-slider__card {
+    height: 280px;
+  }
+
+}
+
+@media (max-width: 900px) {
+
+  .nova-slider {
+    --nova-card-count: 3;
+  }
+
+}
+
+
+/* ===================================
+   MOBILE
+=================================== */
+
+@media (max-width: 767px) {
+
+  .nova-slider {
+    --nova-card-count: 3;
+    --nova-card-gap: 10px;
+    --nova-radius: 13px;
+
+    height: auto;
+    min-height: 100svh;
+    padding: 100px 20px 25px;
+  }
+
+  .nova-slider__header {
+    top: 28px;
+    inset-inline-start: 20px;
+    inset-inline-end: 20px;
+  }
+
+  .nova-slider__header-label {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+
+  .nova-slider__main {
+    position: relative;
+    top: auto;
+    inset-inline-start: auto;
+    inset-inline-end: auto;
+
+    transform: none;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+  }
+
+  .nova-slider__panel {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .nova-slider__location {
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-bottom: 13px;
+  }
+
+  .nova-slider__title {
+    font-size: clamp(38px, 10vw, 58px);
+    margin-bottom: 18px;
+  }
+
+  .nova-slider__description {
+    font-size: 13px;
+    margin-bottom: 22px;
+    max-width: 420px;
+  }
+
+  .nova-slider__discover {
+    font-size: 9px;
+    letter-spacing: 2px;
+    gap: 12px;
+  }
+
+  .nova-slider__discover-icon {
+    width: 39px;
+    height: 39px;
+  }
+
+  .nova-slider__coordinates {
+    margin-top: 18px;
+    font-size: 9px;
+  }
+
+  .nova-slider .nova-slider__card {
+    height: 200px;
+  }
+
+  .nova-slider__card-region {
+    top: 12px;
+    inset-inline-start: 9px;
+    font-size: 7px;
+    letter-spacing: .8px;
+  }
+
+  .nova-slider__card-name {
+    inset-inline-start: 10px;
+    inset-inline-end: 10px;
+    bottom: 14px;
+    font-size: 11px;
+  }
+
+  .nova-slider__footer {
+    position: relative;
+    inset-inline-start: auto;
+    inset-inline-end: auto;
+    bottom: auto;
+
+    gap: 14px;
+    margin-top: 24px;
+  }
+
+  .nova-slider__controls {
+    gap: 7px;
+  }
+
+  .nova-slider .nova-slider__controls :where(button) {
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
+  }
+
+  .nova-slider .nova-slider__play {
+    width: 27px;
+    height: 27px;
+  }
+
+  .nova-slider__current {
+    font-size: 42px;
+  }
+
+  .nova-slider__total {
+    font-size: 10px;
+  }
+
+  .nova-slider__overlay {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(0,0,0,.6),
+        rgba(0,0,0,.17)
+      ),
+      linear-gradient(
+        0deg,
+        rgba(0,0,0,.82),
+        transparent 70%
+      );
+  }
+
+}
+
+@media (max-width: 380px) {
+
+  .nova-slider {
+    --nova-card-count: 2;
+  }
+
+}
+
+
+/* ===================================
+   REDUCED MOTION
+=================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .nova-slider *,
+  .nova-slider *::before,
+  .nova-slider *::after {
+    animation-duration: .01ms;
+    transition-duration: .01ms;
+    animation-delay: 0ms;
+  }
+
+}
+
+/* All layers are absolute, so a row container would otherwise collapse the widget. */
+.elementor-widget-nova-slider { width: 100%; }
+
+/* Widget integration and editable defaults. */
+.nova-slider {
+  --nova-default-text-column: 27%;
+  --nova-icon-box: 45px;
+  --nova-nav-size: 45px;
+  --nova-play-size: 32px;
+  --nova-progress-track: rgba(255, 255, 255, .25);
+  --nova-progress-fill: var(--nova-accent);
+  max-width: var(--nova-width, none);
+  margin-inline: auto;
+}
+
+.nova-slider [hidden] { display: none !important; }
+.nova-slider .nova-slider__header,
+.nova-slider .nova-slider__main,
+.nova-slider .nova-slider__footer {
+  inset-inline-start: var(--nova-inset, 4.6%);
+  inset-inline-end: var(--nova-inset, 3.4%);
+}
+.nova-slider .nova-slider__content {
+  flex: 0 0 var(--nova-text-column, var(--nova-default-text-column));
+}
+
+.nova-slider .nova-slider__carousel { flex: 1; }
+.nova-slider .nova-slider__background-image { animation: none; }
+.nova-slider--zoom .nova-slider__background-image { animation: novaBackgroundZoom 16s linear both; }
+.nova-slider__background-image { max-width: none; }
+.nova-slider .nova-slider__icon { display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
+.nova-slider .nova-slider__icon svg { width: 1em; height: 1em; fill: currentColor; }
+.nova-slider .nova-slider__discover-icon {
+  width: var(--nova-icon-box);
+  height: var(--nova-icon-box);
+  transform: rotate(var(--nova-icon-rotation, 0deg));
+}
+.nova-slider .nova-slider__discover--after { flex-direction: row-reverse; }
+.nova-slider .nova-slider__discover:hover .nova-slider__discover-icon { transform: translateX(6px) rotate(var(--nova-icon-rotation, 0deg)); }
+.nova-slider .nova-slider__card { margin: 0; }
+.nova-slider--no-card-overlay .nova-slider__card::after { display: none; }
+.nova-slider--no-card-dot .nova-slider__card-region::before { display: none; }
+.nova-slider--no-location-divider .nova-slider__location { border-inline-start: 0; padding-inline-start: 0; }
+.nova-slider__card-region::before { width: var(--nova-dot-size, 4px); height: var(--nova-dot-size, 4px); }
+.nova-slider .nova-slider__card:hover { transform: none; box-shadow: none; }
+.nova-slider .nova-slider__card:hover .nova-slider__card-image { transform: none; }
+.nova-slider--card-hover .nova-slider__card:hover { transform: translateY(-8px); box-shadow: 0 20px 35px rgba(0,0,0,.25); }
+.nova-slider--card-hover .nova-slider__card:hover .nova-slider__card-image { transform: scale(var(--nova-card-hover-scale, 1.09)); }
+.nova-slider .nova-slider__card-trigger {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+  color: inherit;
+}
+.nova-slider .nova-slider__card-trigger:focus-visible { outline-offset: -4px; }
+.nova-slider .nova-slider__card:focus-within { box-shadow: 0 0 0 2px var(--nova-accent); }
+.nova-slider .nova-slider__transition-image { object-fit: cover; max-width: none; }
+.nova-slider .nova-slider__controls :where(button) { width: var(--nova-nav-size); height: var(--nova-nav-size); }
+.nova-slider .nova-slider__controls .nova-slider__play { width: var(--nova-play-size); height: var(--nova-play-size); }
+.nova-slider .nova-slider__controls :where(button):disabled { opacity: .4; cursor: default; }
+.nova-slider .nova-slider__play[aria-pressed="true"] .nova-slider__play-symbol,
+.nova-slider .nova-slider__play[aria-pressed="false"] .nova-slider__pause-symbol { display: none; }
+.nova-slider .nova-slider__progress {
+  display: block;
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 1;
+  min-width: 0;
+  height: 2px;
+  border: 0;
+  overflow: hidden;
+  background: var(--nova-progress-track);
+  color: var(--nova-progress-fill);
+}
+.nova-slider__progress::-webkit-progress-bar { background: var(--nova-progress-track); }
+.nova-slider__progress::-webkit-progress-value { background: var(--nova-progress-fill); transition: width var(--nova-speed) var(--nova-ease); }
+.nova-slider__progress::-moz-progress-bar { background: var(--nova-progress-fill); }
+.nova-slider .nova-slider__card-name,
+.nova-slider .nova-slider__logo,
+.nova-slider .nova-slider__header-label { margin: 0; }
+.nova-slider .nova-slider__title,
+.nova-slider .nova-slider__description { overflow-wrap: anywhere; }
+.nova-slider[dir="rtl"] .nova-slider__overlay { transform: scaleX(-1); }
+.nova-slider[dir="rtl"] .nova-slider__directional > * { transform: scaleX(-1); }
+.nova-slider[dir="rtl"] .nova-slider__discover:hover .nova-slider__discover-icon { transform: translateX(-6px) rotate(var(--nova-icon-rotation, 0deg)); }
+.nova-slider__empty { padding: 24px; border: 1px dashed currentColor; }
+
+@media (max-width: 767px) {
+  .nova-slider { --nova-icon-box: 39px; --nova-nav-size: 36px; --nova-play-size: 27px; }
+  .nova-slider .nova-slider__header { inset-inline-start: var(--nova-inset, 20px); inset-inline-end: var(--nova-inset, 20px); }
+  .nova-slider .nova-slider__main, .nova-slider .nova-slider__footer { inset-inline-start: auto; inset-inline-end: auto; }
+  .nova-slider .nova-slider__content { flex: 0 1 auto; width: 100%; }
+  .nova-slider .nova-slider__carousel { flex: 0 1 auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+ .nova-slider *, .nova-slider *::before, .nova-slider *::after { animation: none !important; transition: none !important; }
+}

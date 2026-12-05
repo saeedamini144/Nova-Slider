@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>دموی Nova Slider</title><link rel="stylesheet" href="demo/demo.css"><script src="demo/demo.js" defer></script></head>
+<body>
+<header class="demo-header"><div><h1 class="demo-heading"><b dir="ltr">NOVA SLIDER</b>دموی تعاملی افزونه</h1><p class="demo-intro">نمایش خروجی با CSS و JavaScript اصلی افزونه؛ تغییر تنظیمات و بررسی دسکتاپ، تبلت و موبایل.</p></div><nav class="demo-links" aria-label="فایل‌های پروژه"><a class="demo-download" href="nova-slider.zip" download>دانلود افزونه</a><a href="nova-slider/readme.txt" target="_blank" rel="noopener">راهنمای کامل</a></nav></header>
+<form id="demo-settings" class="demo-toolbar" aria-label="تنظیمات دمو">
+<label class="demo-field">اندازه نمایش<select name="viewport"><option value="desktop">تمام عرض</option><option value="tablet">تبلت · 1024</option><option value="mobile">موبایل · 390</option></select></label>
+<label class="demo-field">جهت<select name="direction"><option value="ltr">LTR · چپ به راست</option><option value="rtl">RTL · راست به چپ</option></select></label>
+<label class="demo-field">تصاویر<select name="images"><option value="offline">تصویرسازی آفلاین</option><option value="photos">عکس‌های اصلی طرح</option></select></label>
+<label class="demo-field">تعداد کارت<select name="cards"><option value="auto">خودکار و واکنش‌گرا</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></label>
+<label class="demo-field">مدت حرکت<select name="duration"><option value="0">بدون انیمیشن</option><option value="450">450 ms</option><option value="850" selected>850 ms</option><option value="1400">1400 ms</option></select></label>
+<label class="demo-field">مقصد آغازین<select name="initial"><option value="0">Matterhorn</option><option value="1" selected>Ama Dablam</option><option value="2">Mount Fuji</option><option value="3">Torres del Paine</option><option value="4">Seceda</option><option value="5">Kirkjufell</option><option value="6">Aoraki</option><option value="7">Tre Cime</option><option value="8">Lofoten</option><option value="9">Huayna Picchu</option></select></label>
+<label class="demo-field">رنگ تأکیدی<input class="demo-color" type="color" name="accent" value="#d99a64" aria-label="رنگ تأکیدی اسلایدر"></label>
+<label class="demo-field demo-check"><input type="checkbox" name="autoplay">پخش خودکار</label>
+<button class="demo-reset" type="reset">بازنشانی</button>
+</form>
+<main class="demo-workspace"><div class="demo-screen" id="demo-screen" data-viewport="desktop"><iframe id="demo-frame" class="demo-frame" title="پیش‌نمایش تعاملی Nova Slider" allow="fullscreen"></iframe></div><p class="demo-status" id="demo-status" role="status" aria-live="polite">در حال آماده‌سازی دمو…</p></main>
+<p class="demo-note">دکمه‌های قبلی و بعدی، انتخاب کارت، کلیدهای جهت و کشیدن با لمس را امتحان کنید. پخش هنگام قرار گرفتن نشانگر یا فوکوس روی اسلایدر متوقف می‌شود.<br>این دمو به وردپرس نیاز ندارد؛ کنترل‌های کامل و ذخیره دائمی تنظیمات در ویجت Elementor قرار دارند. تصویرسازی‌های آفلاین، عکس واقعی مقصدها نیستند.</p>
+<noscript><p>برای اجرای دمو، JavaScript مرورگر را فعال کنید. راهنمای افزونه از پیوند بالای صفحه در دسترس است.</p></noscript>
+<template id="demo-widget"><section class="nova-slider nova-slider--zoom nova-slider--card-hover" dir="ltr" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Explore destinations" data-nova-config="{&quot;initial&quot;:1,&quot;autoplay&quot;:true,&quot;delay&quot;:7000,&quot;duration&quot;:850,&quot;expand&quot;:true,&quot;playLabel&quot;:&quot;Play slideshow&quot;,&quot;pauseLabel&quot;:&quot;Pause autoplay&quot;}" >
+	<div class="nova-slider__background" aria-hidden="true">
+									<img class="nova-slider__background-image elementor-repeater-item-nova0" data-index="0" data-photo="https://images.unsplash.com/photo-1617395547071-98efcee72011?auto=format&amp;fit=crop&amp;q=85&amp;w=2400" alt="" width="2400" height="1600" loading="lazy" fetchpriority="auto" decoding="async" draggable="false" hidden>
+												<img class="nova-slider__background-image elementor-repeater-item-nova1" data-index="1" data-photo="https://images.unsplash.com/photo-1637846959991-18e54d6e2035?auto=format&amp;fit=crop&amp;q=85&amp;w=2400" alt="" width="2400" height="1600" loading="eager" fetchpriority="high" decoding="async" draggable="false">
+												<img class="nova-slider__background-image elementor-repeater-item-nova2" data-index="2" data-photo="https://images.unsplash.com/photo-1610375228550-d5cabc1d4090?auto=format&amp;fit=crop&amp;q=85&amp;w=2400" alt="" width="2400" height="1600" loading="lazy" fetchpriority="auto" decoding="async" draggable="false" hidden>
+												<img class="nova-slider__background-image elementor-repeater-item-nova3" data-index="3" data-photo="https://images.unsplash.com/photo-1586600822178-26dec0f653a9?auto=format&amp;fit=crop&amp;q=85&amp;w=2400" alt="" width="2400" height="1600" loading="lazy" fetchpriority="auto" decoding="async" draggable="false" hidden>
+												<img class="nova-slider__background-image elementor-repeater-item-nova4" data-index="4" data-photo="https://images.unsplash.com/photo-1615729947596-a598e5de0ab3?auto=format&amp;fit=crop&amp;q=85&amp;w=2400" alt="" width="2400" height="1600" loading="lazy" fetchpriority="auto" decoding="async" draggable="false" hidden>
+												<img class="nova-slider__background-image elementor-repeater-item-nova5" data-index="5" data-photo="https://images.unsplash.com/photo-1595742744735-415fc20ef88f?auto=format&amp;fit=crop&amp;q=85&amp;w=2400" alt="" width="2400" height="1600" loading="lazy" fetchpriority="auto" decoding="async" draggable="false" hidden>
+												<img class="nova-slider__background-image elementor-repeater-item-nova6" data-index="6" data-photo="https://images.unsplash.com/photo-1531804226530-70f8004aa44e?auto=format&amp;fit=crop&amp;q=85&amp;w=2400" alt="" width="2400" height="1600" loading="lazy" fetchpriority="auto" decoding="async" draggable="false" hidden>
+												<img class="nova-slider__background-image elementor-repeater-item-nova7" data-index="7" data-photo="https://images.unsplash.com/photo-1579609872305-cd979b49650f?auto=format&amp;fit=crop&amp;q=85&amp;w=2400" alt="" width="2400" height="1600" loading="lazy" fetchpriority="auto" decoding="async" draggable="false" hidden>
+												<img class="nova-slider__background-image elementor-repeater-item-nova8" data-index="8" data-photo="https://images.unsplash.com/photo-1518124880777-cf8c82231ffb?auto=format&amp;fit=crop&amp;q=85&amp;w=2400" alt="" width="2400" height="1600" loading="lazy" fetchpriority="auto" decoding="async" draggable="false" hidden>
+												<img class="nova-slider__background-image elementor-repeater-item-nova9" data-index="9" data-photo="https://images.unsplash.com/photo-1565452122372-c38b171b9629?auto=format&amp;fit=crop&amp;q=85&amp;w=2400" alt="" width="2400" height="1600" loading="lazy" fetchpriority="auto" decoding="async" draggable="false" hidden>
+						</div>
+	<div class="nova-slider__overlay" aria-hidden="true"></div>	<div class="nova-slider__header">
+									<span class="nova-slider__logo">NOVA</span>
+												<span class="nova-slider__header-label">EXPLORE THE WORLD</span>
+						</div>
+	<div class="nova-slider__main">
+		<div class="nova-slider__content" aria-live="polite" aria-atomic="true">
+							<div class="nova-slider__panel elementor-repeater-item-nova0" data-index="0" hidden>
+																		<div class="nova-slider__location">Pennine Alps · Switzerland</div>
+																								<h2 class="nova-slider__title">THE
+MATTERHORN</h2>
+																								<p class="nova-slider__description">An unmistakable pyramid of stone rising above the alpine valleys, where the first morning light touches the Swiss skyline.</p>
+																						<a class="nova-slider__discover nova-slider__discover--before" href="https://www.google.com/maps/search/?api=1&amp;query=Matterhorn%20Pennine%20Alps%20%C2%B7%20Switzerland" target="_blank" rel="noopener noreferrer" ><span class="nova-slider__icon nova-slider__discover-icon nova-slider__directional" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></g></svg></span><span class="nova-slider__discover-text">DISCOVER LOCATION</span></a>
+																<div class="nova-slider__coordinates">⌖  45.9763° N, 7.6586° E</div>									</div>
+							<div class="nova-slider__panel elementor-repeater-item-nova1" data-index="1">
+																		<div class="nova-slider__location">Khumbu Himalaya · Nepal</div>
+																								<h2 class="nova-slider__title">AMA
+DABLAM</h2>
+																								<p class="nova-slider__description">A dramatic summit of ice and granite overlooking the trails of the Himalayas. Its hanging glaciers catch the golden light above the Khumbu valley.</p>
+																						<a class="nova-slider__discover nova-slider__discover--before" href="https://www.google.com/maps/search/?api=1&amp;query=Ama%20Dablam%20Khumbu%20Himalaya%20%C2%B7%20Nepal" target="_blank" rel="noopener noreferrer" ><span class="nova-slider__icon nova-slider__discover-icon nova-slider__directional" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></g></svg></span><span class="nova-slider__discover-text">DISCOVER LOCATION</span></a>
+																<div class="nova-slider__coordinates">⌖  27.8617° N, 86.8611° E</div>									</div>
+							<div class="nova-slider__panel elementor-repeater-item-nova2" data-index="2" hidden>
+																		<div class="nova-slider__location">Chūbu · Japan</div>
+																								<h2 class="nova-slider__title">MOUNT
+FUJI</h2>
+																								<p class="nova-slider__description">A perfectly balanced volcanic silhouette rising above Japan, surrounded by forests, quiet lakes and timeless landscapes.</p>
+																						<a class="nova-slider__discover nova-slider__discover--before" href="https://www.google.com/maps/search/?api=1&amp;query=Mount%20Fuji%20Ch%C5%ABbu%20%C2%B7%20Japan" target="_blank" rel="noopener noreferrer" ><span class="nova-slider__icon nova-slider__discover-icon nova-slider__directional" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></g></svg></span><span class="nova-slider__discover-text">DISCOVER LOCATION</span></a>
+																<div class="nova-slider__coordinates">⌖  Chūbu · Japan</div>									</div>
+							<div class="nova-slider__panel elementor-repeater-item-nova3" data-index="3" hidden>
+																		<div class="nova-slider__location">Patagonia · Chile</div>
+																								<h2 class="nova-slider__title">TORRES
+DEL PAINE</h2>
+																								<p class="nova-slider__description">Wild granite towers standing against the endless skies of Patagonia, shaped by powerful winds and ancient glaciers.</p>
+																						<a class="nova-slider__discover nova-slider__discover--before" href="https://www.google.com/maps/search/?api=1&amp;query=Torres%20del%20Paine%20Patagonia%20%C2%B7%20Chile" target="_blank" rel="noopener noreferrer" ><span class="nova-slider__icon nova-slider__discover-icon nova-slider__directional" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></g></svg></span><span class="nova-slider__discover-text">DISCOVER LOCATION</span></a>
+																<div class="nova-slider__coordinates">⌖  Patagonia · Chile</div>									</div>
+							<div class="nova-slider__panel elementor-repeater-item-nova4" data-index="4" hidden>
+																		<div class="nova-slider__location">Dolomites · Italy</div>
+																								<h2 class="nova-slider__title">SECEDA</h2>
+																								<p class="nova-slider__description">Sharp mountain ridges meet rolling alpine meadows, creating one of the most extraordinary landscapes in the Italian Dolomites.</p>
+																						<a class="nova-slider__discover nova-slider__discover--before" href="https://www.google.com/maps/search/?api=1&amp;query=Seceda%20Dolomites%20%C2%B7%20Italy" target="_blank" rel="noopener noreferrer" ><span class="nova-slider__icon nova-slider__discover-icon nova-slider__directional" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></g></svg></span><span class="nova-slider__discover-text">DISCOVER LOCATION</span></a>
+																<div class="nova-slider__coordinates">⌖  Dolomites · Italy</div>									</div>
+							<div class="nova-slider__panel elementor-repeater-item-nova5" data-index="5" hidden>
+																		<div class="nova-slider__location">Snæfellsnes · Iceland</div>
+																								<h2 class="nova-slider__title">KIRKJUFELL</h2>
+																								<p class="nova-slider__description">A remarkable mountain surrounded by waterfalls and dramatic Icelandic skies, where nature feels almost otherworldly.</p>
+																						<a class="nova-slider__discover nova-slider__discover--before" href="https://www.google.com/maps/search/?api=1&amp;query=Kirkjufell%20Sn%C3%A6fellsnes%20%C2%B7%20Iceland" target="_blank" rel="noopener noreferrer" ><span class="nova-slider__icon nova-slider__discover-icon nova-slider__directional" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></g></svg></span><span class="nova-slider__discover-text">DISCOVER LOCATION</span></a>
+																<div class="nova-slider__coordinates">⌖  Snæfellsnes · Iceland</div>									</div>
+							<div class="nova-slider__panel elementor-repeater-item-nova6" data-index="6" hidden>
+																		<div class="nova-slider__location">Southern Alps · New Zealand</div>
+																								<h2 class="nova-slider__title">AORAKI</h2>
+																								<p class="nova-slider__description">Snow-covered peaks rise above turquoise glacial lakes in the heart of New Zealand&#039;s spectacular Southern Alps.</p>
+																						<a class="nova-slider__discover nova-slider__discover--before" href="https://www.google.com/maps/search/?api=1&amp;query=Aoraki%20Southern%20Alps%20%C2%B7%20New%20Zealand" target="_blank" rel="noopener noreferrer" ><span class="nova-slider__icon nova-slider__discover-icon nova-slider__directional" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></g></svg></span><span class="nova-slider__discover-text">DISCOVER LOCATION</span></a>
+																<div class="nova-slider__coordinates">⌖  Southern Alps · New Zealand</div>									</div>
+							<div class="nova-slider__panel elementor-repeater-item-nova7" data-index="7" hidden>
+																		<div class="nova-slider__location">Dolomites · Italy</div>
+																								<h2 class="nova-slider__title">TRE
+CIME</h2>
+																								<p class="nova-slider__description">Three monumental limestone towers dominate the horizon, revealing the raw beauty of the Italian Alps.</p>
+																						<a class="nova-slider__discover nova-slider__discover--before" href="https://www.google.com/maps/search/?api=1&amp;query=Tre%20Cime%20Dolomites%20%C2%B7%20Italy" target="_blank" rel="noopener noreferrer" ><span class="nova-slider__icon nova-slider__discover-icon nova-slider__directional" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></g></svg></span><span class="nova-slider__discover-text">DISCOVER LOCATION</span></a>
+																<div class="nova-slider__coordinates">⌖  Dolomites · Italy</div>									</div>
+							<div class="nova-slider__panel elementor-repeater-item-nova8" data-index="8" hidden>
+																		<div class="nova-slider__location">Lofoten Archipelago · Norway</div>
+																								<h2 class="nova-slider__title">LOFOTEN</h2>
+																								<p class="nova-slider__description">Rugged mountain peaks emerge from the Arctic waters, surrounded by dramatic coastlines and northern light.</p>
+																						<a class="nova-slider__discover nova-slider__discover--before" href="https://www.google.com/maps/search/?api=1&amp;query=Lofoten%20Lofoten%20Archipelago%20%C2%B7%20Norway" target="_blank" rel="noopener noreferrer" ><span class="nova-slider__icon nova-slider__discover-icon nova-slider__directional" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></g></svg></span><span class="nova-slider__discover-text">DISCOVER LOCATION</span></a>
+																<div class="nova-slider__coordinates">⌖  Lofoten Archipelago · Norway</div>									</div>
+							<div class="nova-slider__panel elementor-repeater-item-nova9" data-index="9" hidden>
+																		<div class="nova-slider__location">Sacred Valley · Peru</div>
+																								<h2 class="nova-slider__title">HUAYNA
+PICCHU</h2>
+																								<p class="nova-slider__description">An extraordinary summit overlooking ancient stone ruins and the green valleys of the Andes.</p>
+																						<a class="nova-slider__discover nova-slider__discover--before" href="https://www.google.com/maps/search/?api=1&amp;query=Huayna%20Picchu%20Sacred%20Valley%20%C2%B7%20Peru" target="_blank" rel="noopener noreferrer" ><span class="nova-slider__icon nova-slider__discover-icon nova-slider__directional" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></g></svg></span><span class="nova-slider__discover-text">DISCOVER LOCATION</span></a>
+																<div class="nova-slider__coordinates">⌖  Sacred Valley · Peru</div>									</div>
+					</div>
+					<div class="nova-slider__carousel"><div class="nova-slider__track">
+									<article class="nova-slider__card elementor-repeater-item-nova2" data-index="2">
+						<img class="nova-slider__card-image" data-photo="https://images.unsplash.com/photo-1610375228550-d5cabc1d4090?auto=format&amp;fit=crop&amp;q=85&amp;w=640" alt="Mount Fuji" width="2400" height="1600" loading="lazy" decoding="async" draggable="false">						<span class="nova-slider__card-region">Chūbu · Japan</span>						<span class="nova-slider__card-name">Mount Fuji</span>						<button type="button" class="nova-slider__card-trigger" aria-label="Show Mount Fuji"></button>
+					</article>
+									<article class="nova-slider__card elementor-repeater-item-nova3" data-index="3">
+						<img class="nova-slider__card-image" data-photo="https://images.unsplash.com/photo-1586600822178-26dec0f653a9?auto=format&amp;fit=crop&amp;q=85&amp;w=640" alt="Torres del Paine" width="2400" height="1600" loading="lazy" decoding="async" draggable="false">						<span class="nova-slider__card-region">Patagonia · Chile</span>						<span class="nova-slider__card-name">Torres del Paine</span>						<button type="button" class="nova-slider__card-trigger" aria-label="Show Torres del Paine"></button>
+					</article>
+									<article class="nova-slider__card elementor-repeater-item-nova4" data-index="4">
+						<img class="nova-slider__card-image" data-photo="https://images.unsplash.com/photo-1615729947596-a598e5de0ab3?auto=format&amp;fit=crop&amp;q=85&amp;w=640" alt="Seceda" width="2400" height="1600" loading="lazy" decoding="async" draggable="false">						<span class="nova-slider__card-region">Dolomites · Italy</span>						<span class="nova-slider__card-name">Seceda</span>						<button type="button" class="nova-slider__card-trigger" aria-label="Show Seceda"></button>
+					</article>
+									<article class="nova-slider__card elementor-repeater-item-nova5" data-index="5">
+						<img class="nova-slider__card-image" data-photo="https://images.unsplash.com/photo-1595742744735-415fc20ef88f?auto=format&amp;fit=crop&amp;q=85&amp;w=640" alt="Kirkjufell" width="2400" height="1600" loading="lazy" decoding="async" draggable="false">						<span class="nova-slider__card-region">Snæfellsnes · Iceland</span>						<span class="nova-slider__card-name">Kirkjufell</span>						<button type="button" class="nova-slider__card-trigger" aria-label="Show Kirkjufell"></button>
+					</article>
+									<article class="nova-slider__card elementor-repeater-item-nova6" data-index="6">
+						<img class="nova-slider__card-image" data-photo="https://images.unsplash.com/photo-1531804226530-70f8004aa44e?auto=format&amp;fit=crop&amp;q=85&amp;w=640" alt="Aoraki" width="2400" height="1600" loading="lazy" decoding="async" draggable="false">						<span class="nova-slider__card-region">Southern Alps · New Zealand</span>						<span class="nova-slider__card-name">Aoraki</span>						<button type="button" class="nova-slider__card-trigger" aria-label="Show Aoraki"></button>
+					</article>
+									<article class="nova-slider__card elementor-repeater-item-nova7" data-index="7">
+						<img class="nova-slider__card-image" data-photo="https://images.unsplash.com/photo-1579609872305-cd979b49650f?auto=format&amp;fit=crop&amp;q=85&amp;w=640" alt="Tre Cime" width="2400" height="1600" loading="lazy" decoding="async" draggable="false">						<span class="nova-slider__card-region">Dolomites · Italy</span>						<span class="nova-slider__card-name">Tre Cime</span>						<button type="button" class="nova-slider__card-trigger" aria-label="Show Tre Cime"></button>
+					</article>
+									<article class="nova-slider__card elementor-repeater-item-nova8" data-index="8">
+						<img class="nova-slider__card-image" data-photo="https://images.unsplash.com/photo-1518124880777-cf8c82231ffb?auto=format&amp;fit=crop&amp;q=85&amp;w=640" alt="Lofoten" width="2400" height="1600" loading="lazy" decoding="async" draggable="false">						<span class="nova-slider__card-region">Lofoten Archipelago · Norway</span>						<span class="nova-slider__card-name">Lofoten</span>						<button type="button" class="nova-slider__card-trigger" aria-label="Show Lofoten"></button>
+					</article>
+									<article class="nova-slider__card elementor-repeater-item-nova9" data-index="9">
+						<img class="nova-slider__card-image" data-photo="https://images.unsplash.com/photo-1565452122372-c38b171b9629?auto=format&amp;fit=crop&amp;q=85&amp;w=640" alt="Huayna Picchu" width="2400" height="1600" loading="lazy" decoding="async" draggable="false">						<span class="nova-slider__card-region">Sacred Valley · Peru</span>						<span class="nova-slider__card-name">Huayna Picchu</span>						<button type="button" class="nova-slider__card-trigger" aria-label="Show Huayna Picchu"></button>
+					</article>
+									<article class="nova-slider__card elementor-repeater-item-nova0" data-index="0">
+						<img class="nova-slider__card-image" data-photo="https://images.unsplash.com/photo-1617395547071-98efcee72011?auto=format&amp;fit=crop&amp;q=85&amp;w=640" alt="Matterhorn" width="2400" height="1600" loading="lazy" decoding="async" draggable="false">						<span class="nova-slider__card-region">Pennine Alps · Switzerland</span>						<span class="nova-slider__card-name">Matterhorn</span>						<button type="button" class="nova-slider__card-trigger" aria-label="Show Matterhorn"></button>
+					</article>
+									<article class="nova-slider__card elementor-repeater-item-nova1" data-index="1" hidden>
+						<img class="nova-slider__card-image" data-photo="https://images.unsplash.com/photo-1637846959991-18e54d6e2035?auto=format&amp;fit=crop&amp;q=85&amp;w=640" alt="Ama Dablam" width="2400" height="1600" loading="lazy" decoding="async" draggable="false">						<span class="nova-slider__card-region">Khumbu Himalaya · Nepal</span>						<span class="nova-slider__card-name">Ama Dablam</span>						<button type="button" class="nova-slider__card-trigger" aria-label="Show Ama Dablam"></button>
+					</article>
+							</div></div>
+			</div>
+	<div class="nova-slider__footer">
+		<div class="nova-slider__controls">
+												<button type="button" class="nova-slider__prev" aria-label="Previous slide"><span class="nova-slider__icon nova-slider__directional" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></g></svg></span></button>
+																<button type="button" class="nova-slider__next" aria-label="Next slide"><span class="nova-slider__icon nova-slider__directional" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></g></svg></span></button>
+																<button type="button" class="nova-slider__play" aria-label="Pause autoplay" aria-pressed="true"><span class="nova-slider__icon nova-slider__play-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 5 11 7-11 7Z"/></g></svg></span><span class="nova-slider__icon nova-slider__pause-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5v14M15 5v14"/></g></svg></span></button>
+									</div>
+		<progress class="nova-slider__progress" max="10" value="2" aria-label="Slide progress"></progress>		<div class="nova-slider__counter" aria-hidden="true"><span class="nova-slider__current">02</span><span class="nova-slider__total">/ 10</span></div>	</div>
+</section>
+</template>
+</body></html>

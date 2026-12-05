@@ -1,0 +1,660 @@
+# Persian (Iran) translation for Nova Slider.
+# Every other WordPress language uses the plugin's English source strings.
+msgid ""
+msgstr ""
+"Project-Id-Version: Nova Slider 1.1.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa_IR\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Domain: nova-slider\n"
+
+msgid "Nova Slider for Elementor"
+msgstr "Nova Slider برای المنتور"
+
+msgid "An editable cinematic destination slider with accessible navigation."
+msgstr "اسلایدر سینمایی و قابل ویرایش مقصدها با ناوبری دسترس‌پذیر."
+
+msgid "Matterhorn"
+msgstr "ماترهورن"
+
+msgid ""
+"THE\n"
+"MATTERHORN"
+msgstr ""
+"قله\n"
+"ماترهورن"
+
+msgid "Pennine Alps · Switzerland"
+msgstr "آلپ پنین · سوئیس"
+
+msgid "An unmistakable pyramid of stone rising above the alpine valleys, where the first morning light touches the Swiss skyline."
+msgstr "هرمی سنگی و بی‌همتا که بر فراز دره‌های آلپ قد برافراشته؛ جایی که نخستین نور صبح بر افق سوئیس می‌نشیند."
+
+msgid "DISCOVER LOCATION"
+msgstr "کشف این مکان"
+
+msgid "Ama Dablam"
+msgstr "آما دابلام"
+
+msgid ""
+"AMA\n"
+"DABLAM"
+msgstr ""
+"آما\n"
+"دابلام"
+
+msgid "Khumbu Himalaya · Nepal"
+msgstr "هیمالیای خومبو · نپال"
+
+msgid "A dramatic summit of ice and granite overlooking the trails of the Himalayas. Its hanging glaciers catch the golden light above the Khumbu valley."
+msgstr "قله‌ای چشمگیر از یخ و گرانیت که بر مسیرهای هیمالیا مشرف است. یخچال‌های آویزانش نور طلایی را بر فراز دره خومبو بازمی‌تابانند."
+
+msgid "Mount Fuji"
+msgstr "کوه فوجی"
+
+msgid ""
+"MOUNT\n"
+"FUJI"
+msgstr ""
+"کوه\n"
+"فوجی"
+
+msgid "Chūbu · Japan"
+msgstr "چوبو · ژاپن"
+
+msgid "A perfectly balanced volcanic silhouette rising above Japan, surrounded by forests, quiet lakes and timeless landscapes."
+msgstr "نیم‌رخ آتشفشانی کاملاً متوازنی که بر فراز ژاپن سر برآورده و جنگل‌ها، دریاچه‌های آرام و چشم‌اندازهای بی‌زمان آن را در بر گرفته‌اند."
+
+msgid "Torres del Paine"
+msgstr "تورس دل پاینه"
+
+msgid ""
+"TORRES\n"
+"DEL PAINE"
+msgstr ""
+"تورس\n"
+"دل پاینه"
+
+msgid "Patagonia · Chile"
+msgstr "پاتاگونیا · شیلی"
+
+msgid "Wild granite towers standing against the endless skies of Patagonia, shaped by powerful winds and ancient glaciers."
+msgstr "برج‌های گرانیتی وحشی که در برابر آسمان بی‌پایان پاتاگونیا ایستاده‌اند و بادهای سهمگین و یخچال‌های کهن به آن‌ها شکل داده‌اند."
+
+msgid "Seceda"
+msgstr "سچدا"
+
+msgid "SECEDA"
+msgstr "سچدا"
+
+msgid "Dolomites · Italy"
+msgstr "دولومیت · ایتالیا"
+
+msgid "Sharp mountain ridges meet rolling alpine meadows, creating one of the most extraordinary landscapes in the Italian Dolomites."
+msgstr "ستیغ‌های تیز کوهستان به چمنزارهای موج‌دار آلپی می‌رسند و یکی از شگفت‌انگیزترین چشم‌اندازهای دولومیت ایتالیا را می‌سازند."
+
+msgid "Kirkjufell"
+msgstr "کیرکیوفل"
+
+msgid "KIRKJUFELL"
+msgstr "کیرکیوفل"
+
+msgid "Snæfellsnes · Iceland"
+msgstr "اسنایفلسنس · ایسلند"
+
+msgid "A remarkable mountain surrounded by waterfalls and dramatic Icelandic skies, where nature feels almost otherworldly."
+msgstr "کوهی شگفت‌انگیز در میان آبشارها و آسمان پرشکوه ایسلند؛ جایی که طبیعت گویی از جهانی دیگر است."
+
+msgid "Aoraki"
+msgstr "آئوراکی"
+
+msgid "AORAKI"
+msgstr "آئوراکی"
+
+msgid "Southern Alps · New Zealand"
+msgstr "آلپ جنوبی · نیوزیلند"
+
+msgid "Snow-covered peaks rise above turquoise glacial lakes in the heart of New Zealand's spectacular Southern Alps."
+msgstr "قله‌های پوشیده از برف، در دل آلپ جنوبی و چشمگیر نیوزیلند، بر فراز دریاچه‌های فیروزه‌ای یخچالی سر برآورده‌اند."
+
+msgid "Tre Cime"
+msgstr "تره چیمه"
+
+msgid ""
+"TRE\n"
+"CIME"
+msgstr ""
+"تره\n"
+"چیمه"
+
+msgid "Three monumental limestone towers dominate the horizon, revealing the raw beauty of the Italian Alps."
+msgstr "سه برج آهکی عظیم بر افق چیره‌اند و زیبایی بکر آلپ ایتالیا را آشکار می‌کنند."
+
+msgid "Lofoten"
+msgstr "لوفوتن"
+
+msgid "LOFOTEN"
+msgstr "لوفوتن"
+
+msgid "Lofoten Archipelago · Norway"
+msgstr "مجمع‌الجزایر لوفوتن · نروژ"
+
+msgid "Rugged mountain peaks emerge from the Arctic waters, surrounded by dramatic coastlines and northern light."
+msgstr "قله‌های ناهموار کوهستان از دل آب‌های قطبی سر برمی‌آورند و سواحل پرشکوه و نور شمالی آن‌ها را در بر گرفته است."
+
+msgid "Huayna Picchu"
+msgstr "واینا پیچو"
+
+msgid ""
+"HUAYNA\n"
+"PICCHU"
+msgstr ""
+"واینا\n"
+"پیچو"
+
+msgid "Sacred Valley · Peru"
+msgstr "دره مقدس · پرو"
+
+msgid "An extraordinary summit overlooking ancient stone ruins and the green valleys of the Andes."
+msgstr "قله‌ای خارق‌العاده مشرف بر ویرانه‌های سنگی باستانی و دره‌های سرسبز آند."
+
+msgid "Nova Slider requires PHP 7.4 or later."
+msgstr "Nova Slider به PHP نسخه 7.4 یا جدیدتر نیاز دارد."
+
+msgid "Nova Slider requires WordPress 6.0 or later."
+msgstr "Nova Slider به وردپرس نسخه 6.0 یا جدیدتر نیاز دارد."
+
+msgid "Nova Slider requires WooCommerce to be installed and active."
+msgstr "Nova Slider برای کار به نصب و فعال بودن ووکامرس نیاز دارد."
+
+msgid "Nova Slider requires Elementor to be installed and active."
+msgstr "Nova Slider برای کار به نصب و فعال بودن المنتور نیاز دارد."
+
+msgid "Nova Slider requires Elementor 3.20 or later."
+msgstr "Nova Slider به المنتور نسخه 3.20 یا جدیدتر نیاز دارد."
+
+msgid "Nova Slider cannot be activated because WooCommerce is not installed and active. Install and activate WooCommerce first, then activate Nova Slider."
+msgstr "افزونه Nova Slider فعال نشد، چون ووکامرس نصب یا فعال نیست. ابتدا ووکامرس را نصب و فعال کنید، سپس Nova Slider را فعال کنید."
+
+msgid "Plugin activation failed"
+msgstr "فعال‌سازی افزونه ناموفق بود"
+
+msgid "Nova Widgets"
+msgstr "ابزارک‌های Nova"
+
+msgid "Add a destination to display Nova Slider."
+msgstr "برای نمایش Nova Slider یک مقصد اضافه کنید."
+
+msgid "Play slideshow"
+msgstr "پخش اسلایدها"
+
+msgid "Pause autoplay"
+msgstr "توقف پخش خودکار"
+
+msgid "carousel"
+msgstr "اسلایدر"
+
+msgid "Explore destinations"
+msgstr "کاوش مقصدها"
+
+msgid "Show"
+msgstr "نمایش"
+
+msgid "Previous slide"
+msgstr "اسلاید قبلی"
+
+msgid "Next slide"
+msgstr "اسلاید بعدی"
+
+msgid "Slide progress"
+msgstr "پیشرفت اسلایدها"
+
+msgid "Color"
+msgstr "رنگ"
+
+msgid "Alignment"
+msgstr "چینش"
+
+msgid "Start"
+msgstr "ابتدا"
+
+msgid "Center"
+msgstr "وسط"
+
+msgid "End"
+msgstr "انتها"
+
+msgid "Margin"
+msgstr "فاصله بیرونی"
+
+msgid "Padding"
+msgstr "فاصله درونی"
+
+msgid "Gap"
+msgstr "فاصله"
+
+msgid "Border Radius"
+msgstr "گردی گوشه‌ها"
+
+msgid "Normal"
+msgstr "عادی"
+
+msgid "Hover"
+msgstr "هاور"
+
+msgid "Border Color"
+msgstr "رنگ حاشیه"
+
+msgid "Transition Duration"
+msgstr "مدت گذار"
+
+msgid "Icon Size"
+msgstr "اندازه آیکن"
+
+msgid "Icon Spacing"
+msgstr "فاصله آیکن"
+
+msgid "Text / Icon Color"
+msgstr "رنگ متن / آیکن"
+
+msgid "Width"
+msgstr "عرض"
+
+msgid "Max Width"
+msgstr "حداکثر عرض"
+
+msgid "Height"
+msgstr "ارتفاع"
+
+msgid "Object Fit"
+msgstr "نحوه قرارگیری تصویر"
+
+msgid "Cover"
+msgstr "پوشش کامل"
+
+msgid "Contain"
+msgstr "جای‌گیری کامل"
+
+msgid "Fill"
+msgstr "پر کردن (کشیده)"
+
+msgid "Object Position"
+msgstr "موقعیت تصویر"
+
+msgid "Top"
+msgstr "بالا"
+
+msgid "Bottom"
+msgstr "پایین"
+
+msgid "Left"
+msgstr "چپ"
+
+msgid "Right"
+msgstr "راست"
+
+msgid "Branding"
+msgstr "برند"
+
+msgid "Brand Name"
+msgstr "نام برند"
+
+msgid "Header Label"
+msgstr "برچسب سربرگ"
+
+msgid "EXPLORE THE WORLD"
+msgstr "جهان را کشف کنید"
+
+#, php-format
+msgid "Show %s"
+msgstr "نمایش %s"
+
+msgid "HTML Tag"
+msgstr "تگ HTML"
+
+msgid "Destinations"
+msgstr "مقصدها"
+
+msgid "Card Name"
+msgstr "نام کارت"
+
+msgid "Location"
+msgstr "موقعیت"
+
+msgid "Title"
+msgstr "عنوان"
+
+msgid "Description"
+msgstr "توضیحات"
+
+msgid "Coordinates"
+msgstr "مختصات"
+
+msgid "Show Background Image"
+msgstr "نمایش تصویر پس‌زمینه"
+
+msgid "Background Image"
+msgstr "تصویر پس‌زمینه"
+
+msgid "Image Alt Text (falls back to media alt or card name)"
+msgstr "متن جایگزین تصویر (اگر خالی باشد، alt رسانه یا نام کارت استفاده می‌شود)"
+
+msgid "Use a Separate Card Image"
+msgstr "تصویر جداگانه برای کارت"
+
+msgid "Card Image"
+msgstr "تصویر کارت"
+
+msgid "Show Discover Button"
+msgstr "نمایش دکمه کشف"
+
+msgid "Button Text"
+msgstr "متن دکمه"
+
+msgid "Button Link"
+msgstr "لینک دکمه"
+
+msgid "An empty URL uses Google Maps for this destination."
+msgstr "اگر نشانی خالی بماند، این مقصد در Google Maps باز می‌شود."
+
+msgid "Destination Accent Color"
+msgstr "رنگ شاخص مقصد"
+
+msgid "Card Radius"
+msgstr "گردی گوشه کارت"
+
+msgid "Content and Card Elements"
+msgstr "عناصر محتوا و کارت"
+
+msgid "Carousel"
+msgstr "کاروسل"
+
+msgid "Card Images"
+msgstr "تصاویر کارت‌ها"
+
+msgid "Card Locations"
+msgstr "موقعیت کارت‌ها"
+
+msgid "Card Names"
+msgstr "نام کارت‌ها"
+
+msgid "Title HTML Tag"
+msgstr "تگ HTML عنوان"
+
+msgid "Location HTML Tag"
+msgstr "تگ HTML موقعیت"
+
+msgid "Card Name HTML Tag"
+msgstr "تگ HTML نام کارت"
+
+msgid "Show Card Location Dot"
+msgstr "نمایش نقطه موقعیت کارت"
+
+msgid "Show Location Divider"
+msgstr "نمایش جداکننده موقعیت"
+
+msgid "Coordinate Prefix"
+msgstr "پیشوند مختصات"
+
+msgid "Show Discover Icon"
+msgstr "نمایش آیکن کشف"
+
+msgid "Discover Icon"
+msgstr "آیکن کشف"
+
+msgid "Icon Position"
+msgstr "موقعیت آیکن"
+
+msgid "Before"
+msgstr "قبل"
+
+msgid "After"
+msgstr "بعد"
+
+msgid "Navigation and Accessibility"
+msgstr "ناوبری و دسترس‌پذیری"
+
+msgid "Previous Button"
+msgstr "دکمه قبلی"
+
+msgid "Next Button"
+msgstr "دکمه بعدی"
+
+msgid "Play / Pause Button"
+msgstr "دکمه پخش / توقف"
+
+msgid "Progress Bar"
+msgstr "نوار پیشرفت"
+
+msgid "Counter"
+msgstr "شمارنده"
+
+msgid "Previous Icon"
+msgstr "آیکن قبلی"
+
+msgid "Next Icon"
+msgstr "آیکن بعدی"
+
+msgid "Play Icon"
+msgstr "آیکن پخش"
+
+msgid "Pause Icon"
+msgstr "آیکن توقف"
+
+msgid "Slider Label"
+msgstr "برچسب اسلایدر"
+
+msgid "Previous Label"
+msgstr "برچسب قبلی"
+
+msgid "Next Label"
+msgstr "برچسب بعدی"
+
+msgid "Play Label"
+msgstr "برچسب پخش"
+
+msgid "Pause Label"
+msgstr "برچسب توقف"
+
+msgid "Progress Label"
+msgstr "برچسب پیشرفت"
+
+msgid "Card Label Prefix"
+msgstr "پیشوند برچسب کارت"
+
+msgid "Counter Separator"
+msgstr "جداکننده شمارنده"
+
+msgid "Slider Behavior"
+msgstr "رفتار اسلایدر"
+
+msgid "Direction"
+msgstr "جهت"
+
+msgid "Site Direction"
+msgstr "جهت سایت"
+
+msgid "Initial Slide (starts at 1)"
+msgstr "اسلاید آغازین (از ۱ شروع می‌شود)"
+
+msgid "Autoplay"
+msgstr "پخش خودکار"
+
+msgid "Autoplay Delay (ms)"
+msgstr "تأخیر پخش خودکار (میلی‌ثانیه)"
+
+msgid "Animation Duration (ms)"
+msgstr "مدت انیمیشن (میلی‌ثانیه)"
+
+msgid "Background Zoom"
+msgstr "بزرگ‌نمایی پس‌زمینه"
+
+msgid "Expand Selected Card"
+msgstr "بزرگ شدن کارت انتخاب‌شده"
+
+msgid "Card Hover Effect"
+msgstr "افکت هاور کارت"
+
+msgid "Prioritize First Hero Image (LCP)"
+msgstr "اولویت بارگذاری نخستین تصویر اصلی (LCP)"
+
+msgid "Layout / Box"
+msgstr "چیدمان / کادر"
+
+msgid "Content Width"
+msgstr "عرض محتوا"
+
+msgid "Min Height"
+msgstr "حداقل ارتفاع"
+
+msgid "Text Column Width"
+msgstr "عرض ستون متن"
+
+msgid "Column Gap"
+msgstr "فاصله ستون‌ها"
+
+msgid "Horizontal Inset"
+msgstr "تورفتگی افقی"
+
+msgid "Columns"
+msgstr "ستون‌ها"
+
+msgid "Two Columns"
+msgstr "دو ستونه"
+
+msgid "Stacked"
+msgstr "زیر هم"
+
+msgid "Vertical Alignment"
+msgstr "چینش عمودی"
+
+msgid "Stretch"
+msgstr "کشیده"
+
+msgid "Horizontal Alignment"
+msgstr "چینش افقی"
+
+msgid "Space Between"
+msgstr "فاصله یکسان میان"
+
+msgid "Accent"
+msgstr "رنگ شاخص"
+
+msgid "Canvas Color"
+msgstr "رنگ زمینه"
+
+msgid "Header Box"
+msgstr "کادر سربرگ"
+
+msgid "Content Box"
+msgstr "کادر محتوا"
+
+msgid "Footer Box"
+msgstr "کادر پابرگ"
+
+msgid "Card Location"
+msgstr "موقعیت کارت"
+
+msgid "Current Counter"
+msgstr "شمارنده فعلی"
+
+msgid "Total Counter"
+msgstr "شمارنده کل"
+
+msgid "Discover Button"
+msgstr "دکمه کشف"
+
+msgid "Icon Details"
+msgstr "جزئیات آیکن"
+
+msgid "Discover Circle Size"
+msgstr "اندازه دایره کشف"
+
+msgid "Icon Rotation"
+msgstr "چرخش آیکن"
+
+msgid "Icon Color"
+msgstr "رنگ آیکن"
+
+msgid "Hover Icon Color"
+msgstr "رنگ آیکن در هاور"
+
+msgid "Hover Icon Background"
+msgstr "پس‌زمینه آیکن در هاور"
+
+msgid "Navigation Button Size"
+msgstr "اندازه دکمه‌های ناوبری"
+
+msgid "Play Button Size"
+msgstr "اندازه دکمه پخش"
+
+msgid "Navigation Gap"
+msgstr "فاصله ناوبری"
+
+msgid "Cards"
+msgstr "کارت‌ها"
+
+msgid "Carousel Layout"
+msgstr "چیدمان کاروسل"
+
+msgid "Visible Cards"
+msgstr "تعداد کارت‌های نمایان"
+
+msgid "Card Gap"
+msgstr "فاصله کارت‌ها"
+
+msgid "Card Height"
+msgstr "ارتفاع کارت"
+
+msgid "Hover Image Scale"
+msgstr "بزرگ‌نمایی تصویر در هاور"
+
+msgid "Carousel Padding"
+msgstr "فاصله درونی کاروسل"
+
+msgid "Location Dot Color"
+msgstr "رنگ نقطه موقعیت"
+
+msgid "Background Images"
+msgstr "تصاویر پس‌زمینه"
+
+msgid "Background / Card Overlays"
+msgstr "لایه‌های رویی پس‌زمینه / کارت"
+
+msgid "Show Background Overlay"
+msgstr "نمایش لایه رویی پس‌زمینه"
+
+msgid "Show Card Overlay"
+msgstr "نمایش لایه رویی کارت"
+
+msgid "Overlay Opacity"
+msgstr "شفافیت لایه رویی"
+
+msgid "Location Divider"
+msgstr "جداکننده موقعیت"
+
+msgid "Track Color"
+msgstr "رنگ مسیر"
+
+msgid "Fill Color"
+msgstr "رنگ پرشده"
+
+msgid "Location Divider and Dot"
+msgstr "جداکننده و نقطه موقعیت"
+
+msgid "Divider Width"
+msgstr "ضخامت جداکننده"
+
+msgid "Divider Spacing"
+msgstr "فاصله جداکننده"
+
+msgid "Dot Size"
+msgstr "اندازه نقطه"
+
+msgid "Dot Spacing"
+msgstr "فاصله نقطه"
+
+msgid "Dot Radius"
+msgstr "گردی نقطه"
